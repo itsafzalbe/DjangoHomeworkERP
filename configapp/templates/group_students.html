@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ group.group_name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3 sidebar">
+        <h5>{{ group.otm_id.otm_name }}</h5>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'enter_university' group.otm_id.pk %}">{{ group.otm_id.otm_name }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ group.group_name }}</li>
+          </ol>
+        </nav>
+    </div>
+    <div class="col-md-9">
+        <div class="row">
+            {% for student in group.student.all %}
+            <div class="col-md-4 mb-4">
+                <div class="card p-3">
+                    <h5>{{ student.student_first_name }} {{ student.student_last_name }}</h5>
+                    <p>Email: {{ student.student_email }}</p>
+                    <p>Phone: {{ student.student_phone_number }}</p>
+                    <div class="d-flex justify-content-between mt-3">
+                        <a href="{% url 'view_student' student.pk %}" class="btn btn-primary">More Details</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No students in this group.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}University Details{% endblock %}
+
+{% block content %}
+<div class="card p-4 mt-3">
+    <h3>{{ otm.otm_name }}</h3>
+    <p><strong>Email:</strong> {{ otm.otm_email }}</p>
+    <p><strong>Phone:</strong> {{ otm.otm_phone_number }}</p>
+    <p><strong>Address:</strong> {{ otm.otm_address }}</p>
+    <div class="mt-3">
+        <a href="{% url 'update_otm' otm.pk %}" class="btn btn-primary">Update University Info</a>
+        <a href="{% url 'delete_otm' otm.pk %}" class="btn btn-primary">Delete University</a>
+    </div>
+</div>
+{% endblock %}

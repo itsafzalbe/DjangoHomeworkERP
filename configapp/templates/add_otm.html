@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>{% if otm %}Update{% else %}Add{% endif %} University</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">{% if otm %}Update{% else %}Add{% endif %}</button>
+        <a href="{% url 'home' %}" class="btn btn-primary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

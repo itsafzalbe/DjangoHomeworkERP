@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card p-4">
+        <h3>Delete Student</h3>
+        <p>
+            Are you sure you want to delete 
+            <strong>{{ object.student_first_name }} {{ object.student_last_name }}</strong>?
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Yes, Delete</button>
+            <a href="{% url 'view_student' object.pk %}" class="btn btn-primary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Universities{% endblock %}
+
+{% block content %}
+<div class="row">
+    {% for otm in otms %}
+    <div class="col-md-4 mb-4">
+        <div class="card p-3">
+            <h5 class="card-title">{{ otm.otm_name }}</h5>
+            <p>Email: {{ otm.otm_email }}</p>
+            <p>Phone: {{ otm.otm_phone_number }}</p>
+            <p>Address: {{ otm.otm_address }}</p>
+            <div class="d-flex justify-content-between mt-3">
+                <a href="{% url 'view_otm' otm.pk %}" class="btn btn-info btn-sm">More Details</a>
+                <a href="{% url 'enter_university' otm.pk %}" class="btn btn-primary">Enter University</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No universities available.</p>
+    {% endfor %}
+</div>
+{% endblock %}
